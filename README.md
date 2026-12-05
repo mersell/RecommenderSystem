@@ -44,3 +44,21 @@ Ham veri (~17,5 GB) ve üretilen split dosyaları (~1,4 GB) boyutları nedeniyle
 ## Gereksinimler
 
 Python 3.10, `numpy 2.2.6`, `pandas 2.3.2`, `pyarrow 21.0.0`. Scriptler repo'nun kök dizininden çalıştırılır; ham veri `data/` klasörü altında beklenir.
+
+##NOT
+Drive'daki split dosyaları, üç veri setinin (Music4All-Onion, LFM-BeyMS, Yambda) zaten train/test olarak ayrılmış, temizlenmiş halidir. k=5 filtrelemesi ve zamana göre %80/%20 split uygulanmış, test'te sadece train'de hiç görünmeyen track'ler çıkarılmış. Her dosyada user_id, item_id, timestamp sütunları var. Direkt modele verebilirsiniz, ekstra ön işleme gerekmiyor.
+
+Neden sadece bunları attım, diğerlerinde ne vardı:
+
+Ham indirilen dosyalarda (music4all_onion/, lfm_beyms/, yambda/ klasörleri, ~20,5 GB) şunlar vardı:
+
+Ham, işlenmemiş etkileşim dosyaları (filtrelenmemiş, bölünmemiş)
+Content feature dosyaları (genres, tags, musicnn, mfcc_stats, gems, chroma_bow, vad_bow, essentia, lyrics dosyaları vb.)
+LFM-BeyMS'in tüm zip içeriği (13,2 GB'lık events.tsv dahil)
+
+Bunları atmadım çünkü:
+
+- Boyut çok büyük (20,5 GB), Drive/OneDrive'ın boş alanına sığmıyor.
+- şu an için (train/test üzerinde model eğitmek için) bu ham dosyalara ihtiyacı yok — split dosyaları zaten onların işini görüyor.
+- Content feature dosyaları, RQ3 (content-enhanced CF) deneyine geçildiğinde gerekecek — o aşamaya gelince ayrıca paylaşırız, şimdiden gönderip kafa karıştırmaya gerek yok.
+- Ham veriye ihtiyaç olursa, GitHub'daki script'lerle (prep_m4a.py vb.) herkes kendi bilgisayarına yeniden indirip üretebilir — yani kaybolan bir şey yok, sadece şimdilik gereksiz yer kaplamasın diye paylaşılmadı.
