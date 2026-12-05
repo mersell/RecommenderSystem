@@ -1,0 +1,17 @@
+# Büyük veri ve split dosyaları (ham veri ~17,5 GB, splits ~1,4 GB) git'e girmesin
+data/
+splits/
+*.parquet
+*.tsv.bz2
+*.tsv
+*.zip
+*.tar.gz
+tmp_*/
+
+# Çalıştırma logları
+*.out
+*.err
+
+# Python
+__pycache__/
+*.pyc

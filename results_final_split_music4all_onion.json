@@ -1,0 +1,20 @@
+{
+ "dataset": "music4all_onion",
+ "users_contiguous_in_file": false,
+ "rows_before_k5": 252984396,
+ "rows_after_k5": 252978828,
+ "train_rows": 202429648,
+ "test_rows_before_cold": 50549180,
+ "cold_item_test_rows_removed": 1345,
+ "cold_items": 17,
+ "final_test_rows": 50547835,
+ "new_test_ratio": 0.19981159746142307,
+ "old_test_ratio": 0.19981585178345437,
+ "pass1_train_rows": 202429648,
+ "train_file": "D:\\DERS NOTLARI\\4.s\u0131n\u0131f g\u00fcz ders notlar\u0131\\rs\\Yeni klas\u00f6r\\music_rs_project\\splits\\train_music4all_onion.parquet",
+ "train_bytes": 976892660,
+ "train_parquet_rows": 202429648,
+ "test_file": "D:\\DERS NOTLARI\\4.s\u0131n\u0131f g\u00fcz ders notlar\u0131\\rs\\Yeni klas\u00f6r\\music_rs_project\\splits\\test_music4all_onion.parquet",
+ "test_bytes": 254158781,
+ "test_parquet_rows": 50547835
+}

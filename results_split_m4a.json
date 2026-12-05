@@ -1,0 +1,16 @@
+{
+ "dataset": "m4a",
+ "rows_before": 252984396,
+ "rows_after_kcore5": 252978828,
+ "users_contiguous_in_file": false,
+ "users": 116831,
+ "users_with_test_rows": 116831,
+ "items_after_filter": 56512,
+ "train_rows": 202429648,
+ "test_rows": 50549180,
+ "test_ratio": 0.19981585178345437,
+ "items_only_in_test": 17,
+ "test_rows_on_items_not_in_train": 1345,
+ "alt_test_rows_if_ceil": 50642593,
+ "alt_test_rows_if_floor": 50549180
+}

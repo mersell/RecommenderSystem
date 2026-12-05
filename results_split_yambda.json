@@ -1,0 +1,15 @@
+{
+ "dataset": "yambda",
+ "rows_before": 46467212,
+ "rows_after_kcore5": 45588881,
+ "users": 9236,
+ "users_with_test_rows": 9236,
+ "items_after_filter": 353265,
+ "train_rows": 36474844,
+ "test_rows": 9114037,
+ "test_ratio": 0.19991798000043037,
+ "items_only_in_test": 5430,
+ "test_rows_on_items_not_in_train": 62390,
+ "alt_test_rows_if_ceil": 9121447,
+ "alt_test_rows_if_floor": 9114037
+}

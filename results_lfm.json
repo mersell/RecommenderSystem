@@ -1,0 +1,78 @@
+{
+ "columns": [
+  "user_id",
+  "artist_id",
+  "album_id",
+  "track_id",
+  "timestamp"
+ ],
+ "event_rows": 16687363,
+ "distinct_artists": 110898,
+ "distinct_albums": 501946,
+ "basic": {
+  "users": 4148,
+  "items": 1084922,
+  "rows": 16687363,
+  "density": 0.0037080915639266404,
+  "per_user": {
+   "min": 9,
+   "median": 3766.0,
+   "mean": 4022.9901157184186,
+   "max": 11177
+  },
+  "per_item": {
+   "min": 1,
+   "median": 3.0,
+   "mean": 15.381163807167704,
+   "max": 5477
+  }
+ },
+ "unique_pairs": 5329434,
+ "ts_min": 1108341076,
+ "ts_max": 1409615768,
+ "ts_min_utc": "2005-02-14 00:31:16",
+ "ts_max_utc": "2014-09-01 23:56:08",
+ "kcore": [
+  {
+   "k": 3,
+   "users": 4148,
+   "items": 603844,
+   "rows": 16061107
+  },
+  {
+   "k": 5,
+   "users": 4148,
+   "items": 452694,
+   "rows": 15544915
+  },
+  {
+   "k": 10,
+   "users": 4147,
+   "items": 290745,
+   "rows": 14471941
+  }
+ ],
+ "n_tracks_in_events": 1084922,
+ "coverage": {
+  "creation/acoustic_features_lfm_id.tsv": {
+   "rows": 3471884,
+   "tracks_in_file": 3471884,
+   "covered": 1084922,
+   "coverage": 1.0
+  },
+  "dataset/genre_annotations.csv": {
+   "rows": 167366,
+   "tracks_in_file": 167366,
+   "covered": 167366,
+   "coverage": 0.15426546793225687
+  },
+  "creation/genre_annotations.csv": {
+   "rows": 320504,
+   "tracks_in_file": 320504,
+   "covered": 167366,
+   "coverage": 0.15426546793225687
+  }
+ },
+ "beyms_users_file": 2074,
+ "ms_users_file": 2074
+}

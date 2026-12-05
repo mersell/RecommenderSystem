@@ -1,0 +1,46 @@
+{
+ "basic": {
+  "users": 119140,
+  "items": 56512,
+  "rows": 50016042,
+  "density": 0.007428669681319369,
+  "per_user": {
+   "min": 1,
+   "median": 175.0,
+   "mean": 419.80898103072013,
+   "max": 12269
+  },
+  "per_item": {
+   "min": 1,
+   "median": 434.0,
+   "mean": 885.0517058323895,
+   "max": 24913
+  }
+ },
+ "unique_pairs": 50016042,
+ "sum_play_counts": 252984396,
+ "count_min": 1,
+ "count_median": 2.0,
+ "count_mean": 5.058065090396397,
+ "count_max": 60863,
+ "kcore": [
+  {
+   "k": 3,
+   "users": 117383,
+   "items": 56487,
+   "rows": 50013398
+  },
+  {
+   "k": 5,
+   "users": 115780,
+   "items": 56450,
+   "rows": 50007655
+  },
+  {
+   "k": 10,
+   "users": 112062,
+   "items": 56305,
+   "rows": 49980663
+  }
+ ]
+}

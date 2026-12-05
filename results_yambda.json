@@ -1,0 +1,47 @@
+{
+ "raw_user_id_max": 1000000,
+ "raw_item_id_max": 9390623,
+ "basic": {
+  "users": 9238,
+  "items": 877168,
+  "rows": 46467212,
+  "density": 0.005734372199960307,
+  "per_user": {
+   "min": 6,
+   "median": 3023.5,
+   "mean": 5030.0077938947825,
+   "max": 27617
+  },
+  "per_item": {
+   "min": 1,
+   "median": 3.0,
+   "mean": 52.974130383233316,
+   "max": 41984
+  }
+ },
+ "unique_pairs": 13268889,
+ "ts_raw_min": 0,
+ "ts_raw_max": 26000000,
+ "ts_span_seconds_x5": 130000000,
+ "ts_span_days": 1504.6296296296296,
+ "kcore": [
+  {
+   "k": 3,
+   "users": 9237,
+   "items": 455506,
+   "rows": 45936741
+  },
+  {
+   "k": 5,
+   "users": 9236,
+   "items": 353265,
+   "rows": 45588881
+  },
+  {
+   "k": 10,
+   "users": 9212,
+   "items": 250425,
+   "rows": 44909251
+  }
+ ]
+}

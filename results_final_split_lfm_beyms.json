@@ -1,0 +1,20 @@
+{
+ "dataset": "lfm_beyms",
+ "users_contiguous_in_file": true,
+ "rows_before_k5": 16687363,
+ "rows_after_k5": 15544915,
+ "train_rows": 12437611,
+ "test_rows_before_cold": 3107304,
+ "cold_item_test_rows_removed": 84348,
+ "cold_items": 8652,
+ "final_test_rows": 3022956,
+ "new_test_ratio": 0.19552685228167893,
+ "old_test_ratio": 0.19989199040329264,
+ "pass1_train_rows": 12437611,
+ "train_file": "D:\\DERS NOTLARI\\4.s\u0131n\u0131f g\u00fcz ders notlar\u0131\\rs\\Yeni klas\u00f6r\\music_rs_project\\splits\\train_lfm_beyms.parquet",
+ "train_bytes": 61173776,
+ "train_parquet_rows": 12437611,
+ "test_file": "D:\\DERS NOTLARI\\4.s\u0131n\u0131f g\u00fcz ders notlar\u0131\\rs\\Yeni klas\u00f6r\\music_rs_project\\splits\\test_lfm_beyms.parquet",
+ "test_bytes": 15512920,
+ "test_parquet_rows": 3022956
+}

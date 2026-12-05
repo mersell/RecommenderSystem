@@ -1,0 +1,20 @@
+{
+ "dataset": "yambda",
+ "users_contiguous_in_file": true,
+ "rows_before_k5": 46467212,
+ "rows_after_k5": 45588881,
+ "train_rows": 36474844,
+ "test_rows_before_cold": 9114037,
+ "cold_item_test_rows_removed": 62390,
+ "cold_items": 5430,
+ "final_test_rows": 9051647,
+ "new_test_ratio": 0.19882153887063247,
+ "old_test_ratio": 0.19991798000043037,
+ "pass1_train_rows": 36474844,
+ "train_file": "D:\\DERS NOTLARI\\4.s\u0131n\u0131f g\u00fcz ders notlar\u0131\\rs\\Yeni klas\u00f6r\\music_rs_project\\splits\\train_yambda.parquet",
+ "train_bytes": 154535553,
+ "train_parquet_rows": 36474844,
+ "test_file": "D:\\DERS NOTLARI\\4.s\u0131n\u0131f g\u00fcz ders notlar\u0131\\rs\\Yeni klas\u00f6r\\music_rs_project\\splits\\test_yambda.parquet",
+ "test_bytes": 41154115,
+ "test_parquet_rows": 9051647
+}

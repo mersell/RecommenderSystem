@@ -1,0 +1,48 @@
+{
+ "time_min": "1970-01-01 01:00:36",
+ "time_max": "2020-03-20 12:59:51",
+ "unparseable_timestamps": 0,
+ "rows_events": 252984396,
+ "unique_user_track_pairs": 50016042,
+ "basic": {
+  "users": 119140,
+  "items": 56512,
+  "rows": 252984396,
+  "density": 0.03757469478316763,
+  "per_user": {
+   "min": 1,
+   "median": 468.0,
+   "mean": 2123.421151586369,
+   "max": 243384
+  },
+  "per_item": {
+   "min": 52,
+   "median": 1896.0,
+   "mean": 4476.649136466591,
+   "max": 233427
+  }
+ },
+ "kcore": [
+  {
+   "k": 3,
+   "users": 117895,
+   "items": 56512,
+   "rows": 252982564,
+   "unique_pairs": 50014301
+  },
+  {
+   "k": 5,
+   "users": 116831,
+   "items": 56512,
+   "rows": 252978828,
+   "unique_pairs": 50011065
+  },
+  {
+   "k": 10,
+   "users": 114400,
+   "items": 56512,
+   "rows": 252961952,
+   "unique_pairs": 49997296
+  }
+ ]
+}

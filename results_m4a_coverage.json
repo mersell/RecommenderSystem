@@ -1,0 +1,120 @@
+{
+ "tracks_count_file": 56512,
+ "tracks_ts_file": 56512,
+ "count_ts_same_track_set": true,
+ "tracks_union": 56512,
+ "coverage": {
+  "id_chroma_bow.tsv.bz2": {
+   "first_col": "id",
+   "n_columns": 501,
+   "rows": 109269,
+   "distinct_ids": 109269,
+   "covered_of_count_tracks": 56512,
+   "coverage_count": 1.0,
+   "covered_of_ts_tracks": 56512,
+   "coverage_ts": 1.0
+  },
+  "id_essentia.tsv.bz2": {
+   "first_col": "id",
+   "n_columns": 1035,
+   "rows": 109180,
+   "distinct_ids": 109180,
+   "covered_of_count_tracks": 56463,
+   "coverage_count": 0.9991329275198187,
+   "covered_of_ts_tracks": 56463,
+   "coverage_ts": 0.9991329275198187
+  },
+  "id_gems.tsv.bz2": {
+   "first_col": "id",
+   "n_columns": 10,
+   "rows": 109267,
+   "distinct_ids": 109267,
+   "covered_of_count_tracks": 56511,
+   "coverage_count": 0.9999823046432617,
+   "covered_of_ts_tracks": 56511,
+   "coverage_ts": 0.9999823046432617
+  },
+  "id_genres_tf-idf.tsv.bz2": {
+   "first_col": "id",
+   "n_columns": 686,
+   "rows": 109269,
+   "distinct_ids": 109269,
+   "covered_of_count_tracks": 56512,
+   "coverage_count": 1.0,
+   "covered_of_ts_tracks": 56512,
+   "coverage_ts": 1.0
+  },
+  "id_lyrics_sentiment_functionals.tsv.bz2": {
+   "first_col": "id",
+   "n_columns": 65,
+   "rows": 109269,
+   "distinct_ids": 109269,
+   "covered_of_count_tracks": 56512,
+   "coverage_count": 1.0,
+   "covered_of_ts_tracks": 56512,
+   "coverage_ts": 1.0
+  },
+  "id_lyrics_tf-idf.tsv.bz2": {
+   "first_col": "id",
+   "n_columns": 1001,
+   "rows": 109269,
+   "distinct_ids": 109269,
+   "covered_of_count_tracks": 56512,
+   "coverage_count": 1.0,
+   "covered_of_ts_tracks": 56512,
+   "coverage_ts": 1.0
+  },
+  "id_mfcc_stats.tsv.bz2": {
+   "first_col": "id",
+   "n_columns": 105,
+   "rows": 109269,
+   "distinct_ids": 109269,
+   "covered_of_count_tracks": 56512,
+   "coverage_count": 1.0,
+   "covered_of_ts_tracks": 56512,
+   "coverage_ts": 1.0
+  },
+  "id_musicnn.tsv.bz2": {
+   "first_col": "id",
+   "n_columns": 51,
+   "rows": 109268,
+   "distinct_ids": 109268,
+   "covered_of_count_tracks": 56511,
+   "coverage_count": 0.9999823046432617,
+   "covered_of_ts_tracks": 56511,
+   "coverage_ts": 0.9999823046432617
+  },
+  "id_tags_tf-idf.tsv.bz2": {
+   "first_col": "id",
+   "n_columns": 178109,
+   "rows": 88092,
+   "distinct_ids": 88092,
+   "covered_of_count_tracks": 45589,
+   "coverage_count": 0.8067136183465459,
+   "covered_of_ts_tracks": 45589,
+   "coverage_ts": 0.8067136183465459
+  },
+  "id_vad_bow.tsv.bz2": {
+   "first_col": "id",
+   "n_columns": 501,
+   "rows": 109269,
+   "distinct_ids": 109269,
+   "covered_of_count_tracks": 56512,
+   "coverage_count": 1.0,
+   "covered_of_ts_tracks": 56512,
+   "coverage_ts": 1.0
+  }
+ },
+ "processed_lyrics": {
+  "files": 109269,
+  "example": [
+   "processed_lyrics/9jbSytob9XRzwvB6.txt",
+   "processed_lyrics/Njp6JPM8vitbhVJU.txt",
+   "processed_lyrics/h48f46ZsT9h0Z5Dm.txt"
+  ],
+  "covered_of_count_tracks": 56512,
+  "coverage_count": 1.0,
+  "covered_of_ts_tracks": 56512,
+  "coverage_ts": 1.0
+ }
+}

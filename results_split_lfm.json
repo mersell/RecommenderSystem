@@ -1,0 +1,15 @@
+{
+ "dataset": "lfm",
+ "rows_before": 16687363,
+ "rows_after_kcore5": 15544915,
+ "users": 4148,
+ "users_with_test_rows": 4148,
+ "items_after_filter": 452694,
+ "train_rows": 12437611,
+ "test_rows": 3107304,
+ "test_ratio": 0.19989199040329264,
+ "items_only_in_test": 8652,
+ "test_rows_on_items_not_in_train": 84348,
+ "alt_test_rows_if_ceil": 3110624,
+ "alt_test_rows_if_floor": 3107304
+}
