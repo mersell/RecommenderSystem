@@ -275,7 +275,7 @@ Zip açıldıktan sonra silinebilir (bu projede silindi). Beklenen yapı: `data/
 | 6 | `python coverage_m4a.py` | adım 3 ve 4'ün `.csv`'leri + feature dosyaları | `results_m4a_coverage.json` |
 | 7 | `python prep_m4a.py` | `userid_trackid_timestamp.tsv.bz2` | `tmp_m4a/{u,i,t}.npy`, `tmp_m4a/tracks.csv` (~3 GB geçici) |
 | 8 | `python make_splits_v2.py yambda` / `lfm` / `m4a` | adım 7 (yalnız `m4a` için) | `splits_v2/*.parquet`, `results_v2_<ds>.json` |
-| 9 | `python density_and_longtail_v2.py` (henüz repo'da değil) | `splits_v2/` | `results_v2_density.json`, `figures/longtail_*.png` |
+| 9 | `python density_and_longtail_v2.py` | `splits_v2/` | `results_v2_density.json`, `figures/longtail_*.png` |
 
 Notlar:
 - `analysis_common.py` analiz scriptleri tarafından `import` edilir.
@@ -300,7 +300,7 @@ Notlar:
 | `coverage_m4a.py` | `results_m4a_coverage.json` | Music4All feature dosyası kapsama oranları |
 | `prep_m4a.py` | `tmp_m4a/*` (geçici) | Music4All timestamp dosyasını `int32` dizilere çevirir |
 | `make_splits_v2.py` | `results_v2_yambda.json`, `results_v2_lfm_beyms.json`, `results_v2_music4all_onion.json`, `splits_v2/*.parquet` | Geçerli split: test → validation → yalnız train'de k=5 → temizlik |
-| `density_and_longtail_v2.py` (henüz repo'da değil) | `results_v2_density.json`, `figures/longtail_*.png` | Density/sparsity ve long-tail grafikleri |
+| `density_and_longtail_v2.py` | `results_v2_density.json`, `figures/longtail_*.png` | Density/sparsity ve long-tail grafikleri |
 | `split_eval.py`, `make_splits.py` | `results_split_*.json`, `results_final_split_*.json` | **Eski pipeline (kullanılmaz)** |
 
 `m4a_*.out` / `m4a_*.err` / `prep_m4a.*` dosyaları çalıştırma sırasındaki log çıktılarıdır, sonuç değildir.
