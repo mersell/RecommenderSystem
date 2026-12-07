@@ -1,0 +1,44 @@
+{
+ "dataset": "yambda",
+ "rows_raw": 46467212,
+ "raw_split": {
+  "train": 33463787,
+  "val": 3713646,
+  "test": 9289779
+ },
+ "train": {
+  "rows": 32707993,
+  "users": 9230,
+  "items": 294637,
+  "bytes": 138700585
+ },
+ "val": {
+  "rows": 3567614,
+  "users": 9182,
+  "items": 206258,
+  "bytes": 16813677
+ },
+ "test": {
+  "rows": 8754016,
+  "users": 9211,
+  "items": 239681,
+  "bytes": 39705594
+ },
+ "trainval": {
+  "rows": 36385671,
+  "users": 9232,
+  "items": 311822,
+  "bytes": 153681961
+ },
+ "test_final": {
+  "rows": 8847758,
+  "users": 9211,
+  "items": 252088,
+  "bytes": 40132311
+ },
+ "removed_in_cleaning": {
+  "val": 146032,
+  "test": 535763,
+  "test_final": 442021
+ }
+}

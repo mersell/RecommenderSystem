@@ -1,0 +1,44 @@
+{
+ "dataset": "music4all_onion",
+ "rows_raw": 252984396,
+ "raw_split": {
+  "train": 182243948,
+  "val": 20191268,
+  "test": 50549180
+ },
+ "train": {
+  "rows": 182235112,
+  "users": 116322,
+  "items": 55870,
+  "bytes": 874294100
+ },
+ "val": {
+  "rows": 20181258,
+  "users": 113530,
+  "items": 55815,
+  "bytes": 105873956
+ },
+ "test": {
+  "rows": 50473961,
+  "users": 116322,
+  "items": 55858,
+  "bytes": 253726194
+ },
+ "trainval": {
+  "rows": 202427348,
+  "users": 116322,
+  "items": 56387,
+  "bytes": 976387002
+ },
+ "test_final": {
+  "rows": 50537415,
+  "users": 116322,
+  "items": 56375,
+  "bytes": 254056300
+ },
+ "removed_in_cleaning": {
+  "val": 10010,
+  "test": 75219,
+  "test_final": 11765
+ }
+}

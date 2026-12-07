@@ -1,10 +1,10 @@
 # Veri Seti Analizi ve Split Özeti
 
-Müzik öneri sistemi (recommender system) projesi için üç veri setinin ilk analizi, filtreleme ve train/test split sonuçları.
+Müzik öneri sistemi (recommender system) projesi için üç veri setinin ilk analizi, filtreleme ve train/validation/test split sonuçları.
 Bu dosyadaki **tüm sayılar** `results_*.json` dosyalarından ve ilgili scriptlerin çıktısından alınmıştır; elle tahmin edilen değer yoktur.
 Aksi belirtilmedikçe "satır" = bir etkileşim/dinleme olayı (event-level, tekilleştirme yok).
 
-İçindekiler: [1. Veri setleri](#1-veri-setleri--genel-bilgi) · [2. k-core](#2-k-core-filtreleme-sonuçları) · [3. Train/test split](#3-traintest-split-sonuçları) · [4. Content feature kapsamı](#4-content-feature-kapsamı) · [5. Dikkat edilecek noktalar](#5-dikkat-edilmesi-gereken-noktalar--bilinen-sınırlamalar) · [6. Yeniden üretme](#6-nasıl-yeniden-üretilir) · [7. Dosya–sonuç eşleşmesi](#7-kullanılan-kaynaklardosyalar)
+İçindekiler: [1. Veri setleri](#1-veri-setleri--genel-bilgi) · [2. k-core](#2-k-core-filtreleme-sonuçları) · [3. Preprocessing ve split](#3-preprocessing-ve-split) · [4. Content feature kapsamı](#4-content-feature-kapsamı) · [5. Dikkat edilecek noktalar](#5-dikkat-edilmesi-gereken-noktalar--bilinen-sınırlamalar) · [6. Yeniden üretme](#6-nasıl-yeniden-üretilir) · [7. Dosya–sonuç eşleşmesi](#7-kullanılan-kaynaklardosyalar)
 
 ---
 
@@ -19,13 +19,24 @@ Aksi belirtilmedikçe "satır" = bir etkileşim/dinleme olayı (event-level, tek
 | Öğe (track) | 877.168 | 56.512 | 1.084.922 |
 | Etkileşim satırı | 46.467.212 | 252.984.396 (timestamp dosyası, olay) <br> 50.016.042 (count dosyası, tekil kullanıcı–track çifti) | 16.687.363 (olay) |
 | Tekil (kullanıcı, öğe) çifti | 13.268.889 | 50.016.042 | 5.329.434 |
-| Seyreklik (sparsity), satır / (kullanıcı × öğe) | 0,005734 | 0,037575 (olay, timestamp) <br> 0,007429 (çift, count) | 0,003708 |
-| Seyreklik, tekil çift / (kullanıcı × öğe) ¹ | 0,001637 | 0,007429 | 0,001184 |
 | Zaman aralığı | Ham değer 0 – 26.000.000 (5 saniyelik birim, **göreli**; mutlak tarih yok) ≈ 1.504,6 gün | 2005-02-14 01:07:46 – 2020-03-20 12:59:51 (1970 epoch-sıfır kaydı hariç, bkz. §5) | 2005-02-14 00:31:16 – 2014-09-01 23:56:08 (UTC) |
 
-¹ Bu satırdaki değerler yukarıdaki kullanıcı/öğe/tekil çift sayılarından hesaplanmıştır; ayrı bir script çıktısı değildir.
+**Yambda sürümü** — Version: `4dcfdd370180347ac75f6ece07d76cac196e3da4`, downloaded on 2026-12-04.
+SHA256 (`listens.parquet`, 369.110.332 bayt): `eed9cbd094af1e189507d2f8132a0dc9653b90e65480125c7cdccd601e0592d1` (Hugging Face'in bu dosya için yayımladığı LFS hash'i ile aynı).
+Revision, indirme anında kaydedilmemiştir; 2026-12-08'de okunan `main` commit'idir. Deponun son değişiklik tarihi (2026-11-11) indirme tarihinden öncedir.
 
-**Not:** Seyreklik iki farklı şekilde verilmiştir çünkü aynı kullanıcı aynı track'i birden fazla dinleyebilir (olay sayısı ≠ tekil çift sayısı). Seyreklik oranı tek başına "doluluk oranı"dır: değer 1'e ne kadar yakınsa matris o kadar dolu demektir (kod: `analysis_common.basic_stats`).
+### Density ve sparsity (k=5 sonrası, `splits_v2`)
+
+density = tekil (kullanıcı, öğe) çifti / (kullanıcı × öğe); sparsity = 1 − density. Tekrar dinlemeler bir kez sayılır. Kullanıcı ve öğe sayıları ilgili dosyanın kendisindekilerdir. Kaynak: `results_v2_density.json`.
+
+| Veri seti | Dosya | Kullanıcı | Öğe | Tekil çift | Density | Sparsity |
+|---|---|---|---|---|---|---|
+| Music4All-Onion | trainval | 116.322 | 56.387 | 41.706.397 | %0,64 | %99,36 |
+| | test_final | 116.322 | 56.375 | 16.954.113 | %0,26 | %99,74 |
+| LFM-BeyMS | trainval | 4.148 | 393.374 | 3.698.454 | %0,23 | %99,77 |
+| | test_final | 4.147 | 298.004 | 1.275.423 | %0,10 | %99,90 |
+| Yambda | trainval | 9.232 | 311.822 | 10.510.120 | %0,37 | %99,63 |
+| | test_final | 9.211 | 252.088 | 4.138.634 | %0,18 | %99,82 |
 
 ### Kullanıcı başına ve öğe başına etkileşim dağılımı (satır bazlı)
 
@@ -43,6 +54,8 @@ Music4All timestamp dosyasında yıllara göre olay sayısı (`results_m4a_dates
 ---
 
 ## 2. k-core filtreleme sonuçları
+
+> Bu bölümdeki tablolar **ham verinin tamamı** üzerinde yapılan keşif analizidir (k eşiğini karşılaştırmak için). Model verisini üreten k-core yalnızca train üzerinde uygulanır; geçerli sayılar §3'tedir.
 
 **Tanım (kodda uygulanan):** Yinelemeli k-core. Kullanıcı **ve** öğe için satır sayısı ≥ k olana kadar, eşiğin altında kalanlar silinerek tekrarlanır. Sayım **satır/olay bazlıdır** (tekil çift bazlı değil). Kod: `analysis_common.kcore`, `split_eval.kcore_mask`.
 
@@ -94,42 +107,75 @@ Yukarıdaki tabloyla tutarlı veri-temelli gözlem (k=5'in ham veriye göre etki
 
 ---
 
-## 3. Train/test split sonuçları
+## 3. Preprocessing ve split
 
-### Metodoloji
+Note: an earlier split pipeline (k-core applied before the split) was found to leak test information into preprocessing and has been replaced by the procedure below; its output files have been removed.
 
-1. **k-core (k=5)** — §2'deki tanım.
-2. **Kullanıcı bazlı zamansal split:** Her kullanıcının satırları zamana göre sıralanır; **son `n // 5` satırı test**, kalanı train olur (n = kullanıcının k-core sonrası satır sayısı; aşağı yuvarlama). k=5 nedeniyle her kullanıcıda en az 1 test satırı vardır.
-   - Aynı zaman damgasında eşitlik varsa **dosyadaki özgün sıra** korunur (kararlı sıralama).
-   - Test oranı bu yüzden tam %20 değil, hafif altındadır. Yukarı yuvarlama (ceil) kullanılsaydı cold-item çıkarmadan önceki test satırı sayıları: Yambda 9.121.447 · Music4All 50.642.593 · LFM-BeyMS 3.110.624.
-3. **Cold-item exclusion:** Test'te olup train'de **hiç geçmeyen öğelerin** test satırları ana ranking değerlendirmesinden çıkarılır. Train'e dokunulmaz.
-4. **Deduplication YAPILMAZ:** Aynı kullanıcı–track tekrarları olduğu gibi korunur (olay bazlı). Gerekçe: RQ4 (repeat-vs-discovery) deneyi, train'de sık tekrarlanan track'lerin test'te yeniden dinlenip dinlenmediğini ölçer. Bu nedenle bir kullanıcı–track çifti hem train'de hem test'te bulunabilir.
+### Sıra (kod: `make_splits_v2.py`)
 
-### Nihai sonuçlar
+Her kullanıcının satırları zamana göre sıralanır; eşit zaman damgasında dosyadaki özgün sıra korunur.
 
-| Veri seti | k=5 sonrası satır | **Final train** | Test (cold çıkarmadan önce) | Çıkarılan cold satır (öğe) | **Final test** | Eski test oranı | **Yeni test oranı** |
-|---|---|---|---|---|---|---|---|
-| Yambda 50m | 45.588.881 | **36.474.844** | 9.114.037 | 62.390 (5.430 öğe) | **9.051.647** | %19,99 | **%19,88** |
-| Music4All-Onion | 252.978.828 | **202.429.648** | 50.549.180 | 1.345 (17 öğe) | **50.547.835** | %19,98 | **%19,98** |
-| LFM-BeyMS | 15.544.915 | **12.437.611** | 3.107.304 | 84.348 (8.652 öğe) | **3.022.956** | %19,99 | **%19,55** |
+1. **Test:** her kullanıcının son ~%20'si (`n // 5`; n = kullanıcının ham satır sayısı).
+2. **Validation:** kalanın son ~%10'u (`(n − n_test) // 10`).
+3. **k=5 filtresi yalnızca train üzerinde** (yinelemeli, satır/olay bazlı; kullanıcı ve öğe).
+4. **Temizlik:** validation ve test'ten, filtrelenmiş train'de bulunmayan kullanıcı/öğeye ait satırlar çıkarılır. Train'de 5'ten az görülen kullanıcı/öğe 3. adımda elendiği için bunların satırları da çıkar.
 
-Her veri setinde `train + test (cold öncesi) = k=5 sonrası satır` ve `final test + çıkarılan = test (cold öncesi)` eşitlikleri kod içinde doğrulanmıştır (`assert`, `make_splits.py`). Yazılan dosyalar geri okunarak test'te train'de bulunmayan öğe kalmadığı ayrıca kontrol edilmiştir (üç veri setinde de 0).
+**Final değerlendirme için:** `trainval` = k=5 yalnızca (train + validation) üzerine uygulanır; `test_final` = test'in `trainval`'a göre aynı kuralla temizlenmiş halidir. Ayar: `train` ile eğit, `val` ile seç. Final: `trainval` ile eğit, `test_final` ile ölç.
+
+**Deduplication yapılmaz:** tekrar dinlemeler olduğu gibi korunur (RQ4, repeat-vs-discovery için gerekli).
+
+### Satır, kullanıcı ve öğe sayıları
+
+"Düşen satır": train ve trainval için k=5 filtresinde; val, test ve test_final için temizlikte çıkarılan. Yüzde, o parçanın filtrelemeden önceki satır sayısına göredir. Kaynak: `results_v2_<veri seti>.json`.
+
+#### Music4All-Onion (ham: 252.984.396 satır)
+
+| Parça | Satır | Kullanıcı | Öğe | Düşen satır (%) |
+|---|---|---|---|---|
+| train | 182.235.112 | 116.322 | 55.870 | 8.836 (%0,005) |
+| validation | 20.181.258 | 113.530 | 55.815 | 10.010 (%0,05) |
+| test | 50.473.961 | 116.322 | 55.858 | 75.219 (%0,15) |
+| trainval | 202.427.348 | 116.322 | 56.387 | 7.868 (%0,004) |
+| test_final | 50.537.415 | 116.322 | 56.375 | 11.765 (%0,02) |
+
+#### LFM-BeyMS (ham: 16.687.363 satır)
+
+| Parça | Satır | Kullanıcı | Öğe | Düşen satır (%) |
+|---|---|---|---|---|
+| train | 11.027.732 | 4.148 | 368.576 | 990.485 (%8,2) |
+| validation | 1.129.711 | 4.144 | 220.534 | 203.620 (%15,3) |
+| test | 2.706.398 | 4.146 | 281.227 | 629.417 (%18,9) |
+| trainval | 12.316.779 | 4.148 | 393.374 | 1.034.769 (%7,8) |
+| test_final | 2.786.237 | 4.147 | 298.004 | 549.578 (%16,5) |
+
+#### Yambda (ham: 46.467.212 satır)
+
+| Parça | Satır | Kullanıcı | Öğe | Düşen satır (%) |
+|---|---|---|---|---|
+| train | 32.707.993 | 9.230 | 294.637 | 755.794 (%2,3) |
+| validation | 3.567.614 | 9.182 | 206.258 | 146.032 (%3,9) |
+| test | 8.754.016 | 9.211 | 239.681 | 535.763 (%5,8) |
+| trainval | 36.385.671 | 9.232 | 311.822 | 791.762 (%2,1) |
+| test_final | 8.847.758 | 9.211 | 252.088 | 442.021 (%4,8) |
+
+### Limitations
+
+- **LFM-BeyMS'te temizlik büyük bir pay çıkarır:** validation satırlarının **%15,3'ü**, test satırlarının **%18,9'u** (test_final için %16,5) düşer. Bu veri setindeki sonuçlar yalnızca train'de en az 5 kez görülen öğeler üzerindeki başarımı ölçer.
+- **Split kullanıcı bazlıdır, global zaman kesimi değildir:** bir kullanıcının train satırları, başka bir kullanıcının test döneminden sonraki olayları içerebilir.
+- **k=5 eşiği** ham verinin tamamına bakılarak seçilmiştir (§2).
 
 ### Split dosyaları
 
-Konum: `splits/` (proje kökünden göreli). Toplam 1,40 GB.
+Konum: `splits_v2/` (proje kökünden göreli), toplam 2,80 GB. Repo'da yoktur.
 
-| Dosya | Satır | Boyut |
-|---|---|---|
-| `splits/train_yambda.parquet` | 36.474.844 | 147,4 MB |
-| `splits/test_yambda.parquet` | 9.051.647 | 39,2 MB |
-| `splits/train_music4all_onion.parquet` | 202.429.648 | 931,6 MB |
-| `splits/test_music4all_onion.parquet` | 50.547.835 | 242,4 MB |
-| `splits/train_lfm_beyms.parquet` | 12.437.611 | 58,3 MB |
-| `splits/test_lfm_beyms.parquet` | 3.022.956 | 14,8 MB |
+| Veri seti | train | val | test | trainval | test_final |
+|---|---|---|---|---|---|
+| Music4All-Onion (`*_music4all_onion.parquet`) | 833,8 MB | 101,0 MB | 242,0 MB | 931,2 MB | 242,3 MB |
+| LFM-BeyMS (`*_lfm_beyms.parquet`) | 52,1 MB | 5,8 MB | 13,5 MB | 57,8 MB | 13,8 MB |
+| Yambda (`*_yambda.parquet`) | 132,3 MB | 16,0 MB | 37,9 MB | 146,6 MB | 38,3 MB |
 
-**Dosya yapısı:** Sütunlar `user_id`, `item_id`, `timestamp`. Özgün (ham) kimlikler yazılmıştır. Satırlar kullanıcıya, sonra zamana göre sıralıdır. zstd sıkıştırma; `pd.read_parquet(...)` ile okunur.
-- `item_id`: Yambda ve LFM-BeyMS'te sayı; Music4All'da metin (`track_id`), sözlük kodlu olarak saklanır (pandas'ta `category` gelir).
+**Dosya yapısı:** sütunlar `user_id`, `item_id`, `timestamp`; özgün kimlikler; her kullanıcının satırları zaman sırasındadır; zstd sıkıştırma.
+- `item_id`: Yambda ve LFM-BeyMS'te sayı; Music4All'da metin (`track_id`), sözlük kodlu.
 - `timestamp`: Yambda'da ham 5 saniyelik birim (göreli); LFM-BeyMS'te Unix saniyesi; Music4All'da tarih metninin saat dilimi dönüşümü yapılmadan epoch saniyeye çevrilmiş hali.
 
 ---
@@ -168,14 +214,14 @@ Dataset'teki **1.084.922** track'e göre. Audio feature dosyası **vardır**, an
 
 Acoustic feature dosyasında 3.595 satırda bir veya daha fazla değer boştur (hepsi boş olan satır yok). Bu 3.595 satırın kaçının dataset track'lerine ait olduğu kontrol edilmemiştir.
 
-**LFM-BeyMS klasör yapısı** (`data/lfm_beyms/extracted/LFM-BeyMS/`): `README.md` · `dataset/` (events.csv, genre_annotations.csv, beyms.csv [2.074 kullanıcı], ms.csv [2.074 kullanıcı], user_groups.csv, mainstreaminess.csv) · `creation/` (events.tsv [13,2 GB, LFM-1b'nin tüm olayları], acoustic_features_lfm_id.tsv, genre_annotations.csv, hofstede.tsv, LFM-1b_users.txt, LFM-1b_users_additional.txt, user_mainstreaminess.txt, world_happiness_report_2018.tsv).
+**LFM-BeyMS klasör yapısı** (`data/lfm_beyms/extracted/LFM-BeyMS/`): `README.md` · `dataset/` (events.csv, genre_annotations.csv, beyms.csv [2.074 kullanıcı], ms.csv [2.074 kullanıcı], user_groups.csv, mainstreaminess.csv) · `creation/` (events.tsv [13,2 GB, 351.469.333 satır; LFM-1b'nin bir alt kümesi, yaklaşık 1,1 milyar olayın tamamı değil], acoustic_features_lfm_id.tsv, genre_annotations.csv, hofstede.tsv, LFM-1b_users.txt, LFM-1b_users_additional.txt, user_mainstreaminess.txt, world_happiness_report_2018.tsv).
 
 ---
 
 ## 5. Dikkat edilmesi gereken noktalar / bilinen sınırlamalar
 
 **Zaman**
-- **1970 epoch-sıfır kaydı:** Music4All timestamp dosyasında `1970-01-01 01:00:36` tarihli **1 satır** vardır (252.984.396 satırın 1'i). Silinmedi; ilgili kullanıcının en eski satırı olarak train'e düşer. Gerçek en eski tarih 2005-02-14 01:07:46'dır.
+- **1970 epoch-sıfır kaydı:** Music4All timestamp dosyasında `1970-01-01 01:00:36` tarihli **1 satır** vardır (252.984.396 satırın 1'i). Elle silinmedi; ilgili kullanıcının en eski satırı olduğu için train tarafında yer alır. Gerçek en eski tarih 2005-02-14 01:07:46'dır.
 - **Yambda zaman birimi göreli:** Zaman damgası 5 saniyelik birimdir ve mutlak takvim tarihi içermez. Ham aralık 0 – 26.000.000'dır (maksimum tam 26.000.000). Takvim tarihi olarak raporlanamaz.
 - **Saat dilimi dönüşümü yapılmadı:** Music4All tarih metinleri olduğu gibi (saat dilimi belirtilmeden) epoch saniyeye çevrildi; LFM-BeyMS Unix saniyesi olarak kullanıldı. Kullanıcı içi sıralama için fark etmez, ancak mutlak saat yorumlanırken dikkat edilmelidir.
 - **Zaman eşitliği:** Yambda'nın 5 saniyelik biriminde aynı kullanıcının aynı zaman damgasına sahip çok sayıda satırı olabilir. Eşitlik özgün dosya sırasıyla çözüldü; eşit damgalı satır sayısı ayrıca **sayılmadı**.
@@ -187,21 +233,21 @@ Acoustic feature dosyasında 3.595 satırda bir veya daha fazla değer boştur (
 - **Lisans:** Yukarıdaki lisanslar Zenodo / Hugging Face metadata alanlarındandır. LFM-BeyMS, LFM-1b'den türetilmiştir; LFM-1b'nin kendi kullanım koşulları **kontrol edilmedi**.
 
 **Metodoloji**
-- **Satır bazlı k-core:** Eşikler tekil çift değil satır/olay sayısı üzerindendir. Music4All'da count dosyası (tekil çift) ve timestamp dosyası (olay) için sonuçlar farklıdır (§2).
-- **Deduplication yok:** Tekrar dinlemeler train ve test arasında bölünebilir (RQ4 için bilinçli karar).
-- **Cold-item exclusion yalnızca test'ten:** Train'e dokunulmaz. Çıkarılan oran: Yambda test'in %0,68'i, Music4All %0,0027'si, LFM-BeyMS %2,71'i.
-- **Test oranı tam %20 değil:** `n // 5` yuvarlaması + cold-item çıkarma nedeniyle %19,55 – %19,98 arasındadır.
-- **Music4All satırları dosyada kullanıcıya göre bitişik değildir**; bu yüzden `split_eval.py` / `make_splits.py` kullanıcıları ID aralıklarına bölerek işler.
+- **Satır bazlı k-core:** eşikler tekil çift değil satır/olay sayısı üzerindendir.
+- **Deduplication yok:** aynı kullanıcı–track çifti hem train'de hem test'te bulunabilir (bilinçli karar).
+- **Parça oranları yaklaşıktır:** `n // 5` ve `// 10` yuvarlaması ile temizlik nedeniyle tam %72 / %8 / %20 değildir.
+- Split ile ilgili sınırlamalar: §3 "Limitations".
+- **Music4All satırları dosyada kullanıcıya göre bitişik değildir;** `make_splits_v2.py` kullanıcıları ID aralıklarına bölerek işler.
 
 **Teknik**
 - Music4All timestamp dosyası (253M satır) bellek açısından zordur. `analyze_m4a_ts.py` ve `m4a_ts_dates.py` chunk'lı çalışır. Geliştirme sırasında boş RAM 3,6–5 GB civarındaydı ve `chunksize` yüksek verildiğinde bellek hatası alındı; yetersiz RAM'de `chunksize` değerlerini küçültün.
-- Ham veri ~17,5 GB, split dosyaları ~1,4 GB'tır. **Bunları git'e commit etmeyin** (bkz. `.gitignore`).
+- Ham veri ~17,5 GB, split dosyaları (`splits_v2/`) ~2,8 GB'tır. **Bunları git'e commit etmeyin** (bkz. `.gitignore`).
 
 ---
 
 ## 6. Nasıl yeniden üretilir
 
-**Ortam:** Python 3.10, `numpy 2.2.6`, `pandas 2.3.2`, `pyarrow 21.0.0`. Tüm komutlar **proje kökünden** çalıştırılır (göreli yollar kullanılır). Yaklaşık 20 GB boş disk ve mümkünse ≥ 8 GB RAM önerilir.
+**Ortam:** Python 3.10, `numpy 2.2.6`, `pandas 2.3.2`, `pyarrow 21.0.0`, `matplotlib 3.10.5` (yalnız grafikler için). Tüm komutlar **proje kökünden** çalıştırılır (göreli yollar kullanılır). Yaklaşık 20 GB boş disk ve mümkünse ≥ 8 GB RAM önerilir.
 
 ### 6.1 Ham veri (`data/` altına)
 
@@ -209,7 +255,7 @@ Acoustic feature dosyasında 3.595 satırda bir veya daha fazla değer boştur (
 |---|---|---|
 | `data/music4all_onion/` | `userid_trackid_count.tsv.bz2`, `userid_trackid_timestamp.tsv.bz2`, `README.md`, `id_genres_tf-idf.tsv.bz2`, `id_tags_tf-idf.tsv.bz2`, `id_musicnn.tsv.bz2`, `id_mfcc_stats.tsv.bz2`, `id_gems.tsv.bz2`, `id_chroma_bow.tsv.bz2`, `id_vad_bow.tsv.bz2`, `id_essentia.tsv.bz2`, `id_lyrics_sentiment_functionals.tsv.bz2`, `id_lyrics_tf-idf.tsv.bz2`, `processed_lyrics.tar.gz` | `https://zenodo.org/api/records/15394646/files/<dosya>/content` |
 | `data/lfm_beyms/` | `LFM-BeyMS.zip` (3.256.927.777 bayt; MD5 `009f9e2104ce7566425de55060751b7b`) → **`data/lfm_beyms/extracted/` içine açılır** | `https://zenodo.org/api/records/3784765/files/LFM-BeyMS.zip/content` (DOI'deki `3784764` kavram kaydıdır, dosya `3784765`'tedir; `3784764` adresi 404 verir) |
-| `data/yambda/` | `listens.parquet` (369.110.332 bayt) | `https://huggingface.co/datasets/yandex/yambda/resolve/main/flat/50m/listens.parquet` |
+| `data/yambda/` | `listens.parquet` (369.110.332 bayt) | `https://huggingface.co/datasets/yandex/yambda/resolve/4dcfdd370180347ac75f6ece07d76cac196e3da4/flat/50m/listens.parquet` |
 
 Örnek (Windows `curl.exe`; kesilen indirmeyi `-C -` ile sürdürebilirsiniz):
 ```
@@ -228,12 +274,13 @@ Zip açıldıktan sonra silinebilir (bu projede silindi). Beklenen yapı: `data/
 | 5 | `python m4a_ts_dates.py` | `userid_trackid_timestamp.tsv.bz2` | `results_m4a_dates.json` |
 | 6 | `python coverage_m4a.py` | adım 3 ve 4'ün `.csv`'leri + feature dosyaları | `results_m4a_coverage.json` |
 | 7 | `python prep_m4a.py` | `userid_trackid_timestamp.tsv.bz2` | `tmp_m4a/{u,i,t}.npy`, `tmp_m4a/tracks.csv` (~3 GB geçici) |
-| 8 (isteğe bağlı) | `python split_eval.py yambda` / `lfm` / `m4a` | adım 7 (yalnız `m4a` için) | `results_split_<ds>.json` (yalnızca sayım; cold-item çıkarmadan, dosya yazmaz) |
-| 9 | `python make_splits.py yambda` / `lfm` / `m4a` | adım 7 (yalnız `m4a` için) | `splits/*.parquet`, `results_final_split_<ds>.json` |
+| 8 | `python make_splits_v2.py yambda` / `lfm` / `m4a` | adım 7 (yalnız `m4a` için) | `splits_v2/*.parquet`, `results_v2_<ds>.json` |
+| 9 | `python density_and_longtail_v2.py` (henüz repo'da değil) | `splits_v2/` | `results_v2_density.json`, `figures/longtail_*.png` |
 
 Notlar:
-- `analysis_common.py` ve `split_eval.py` diğer scriptler tarafından `import` edilir (`make_splits.py` → `split_eval`).
-- `make_splits.py`'in `m4a` modu `tmp_m4a/` klasörünü ister; işiniz bitince silebilirsiniz.
+- `analysis_common.py` analiz scriptleri tarafından `import` edilir.
+- `split_eval.py`, `make_splits.py` ve bunların `results_split_*` / `results_final_split_*` çıktıları **eski (sızıntılı) pipeline**'a aittir; kullanılmaz.
+- `make_splits_v2.py`'nin `m4a` modu `tmp_m4a/` klasörünü ister; işiniz bitince silebilirsiniz.
 - `prep_m4a.py` içinde toplam satır sayısı `N = 252_984_396` sabit yazılıdır (bu dosya sürümü için); farklı sürümde değiştirin.
 - Adım 6, adım 3 ve 4'ün `.csv` çıktıları olmadan çalışmaz.
 - Music4All adımları (4, 5, 7) 253M satırı bz2'den okuduğu için uzun sürer.
@@ -252,7 +299,8 @@ Notlar:
 | `m4a_ts_dates.py` | `results_m4a_dates.json` | 1970 kaydı sayımı, gerçek min/max tarih, yıllık dağılım |
 | `coverage_m4a.py` | `results_m4a_coverage.json` | Music4All feature dosyası kapsama oranları |
 | `prep_m4a.py` | `tmp_m4a/*` (geçici) | Music4All timestamp dosyasını `int32` dizilere çevirir |
-| `split_eval.py` | `results_split_yambda.json`, `results_split_lfm.json`, `results_split_m4a.json` | k=5 + zamansal split **sayımı** (cold-item çıkarmadan) ve k-core/split yardımcı fonksiyonları |
-| `make_splits.py` | `results_final_split_yambda.json`, `results_final_split_lfm_beyms.json`, `results_final_split_music4all_onion.json`, `splits/*.parquet` | Nihai split (k=5 + zamansal + cold-item çıkarma), diske yazım ve sayılar |
+| `make_splits_v2.py` | `results_v2_yambda.json`, `results_v2_lfm_beyms.json`, `results_v2_music4all_onion.json`, `splits_v2/*.parquet` | Geçerli split: test → validation → yalnız train'de k=5 → temizlik |
+| `density_and_longtail_v2.py` (henüz repo'da değil) | `results_v2_density.json`, `figures/longtail_*.png` | Density/sparsity ve long-tail grafikleri |
+| `split_eval.py`, `make_splits.py` | `results_split_*.json`, `results_final_split_*.json` | **Eski pipeline (kullanılmaz)** |
 
 `m4a_*.out` / `m4a_*.err` / `prep_m4a.*` dosyaları çalıştırma sırasındaki log çıktılarıdır, sonuç değildir.

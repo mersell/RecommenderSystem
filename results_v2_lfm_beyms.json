@@ -1,0 +1,44 @@
+{
+ "dataset": "lfm_beyms",
+ "rows_raw": 16687363,
+ "raw_split": {
+  "train": 12018217,
+  "val": 1333331,
+  "test": 3335815
+ },
+ "train": {
+  "rows": 11027732,
+  "users": 4148,
+  "items": 368576,
+  "bytes": 54579659
+ },
+ "val": {
+  "rows": 1129711,
+  "users": 4144,
+  "items": 220534,
+  "bytes": 6066643
+ },
+ "test": {
+  "rows": 2706398,
+  "users": 4146,
+  "items": 281227,
+  "bytes": 14144209
+ },
+ "trainval": {
+  "rows": 12316779,
+  "users": 4148,
+  "items": 393374,
+  "bytes": 60645470
+ },
+ "test_final": {
+  "rows": 2786237,
+  "users": 4147,
+  "items": 298004,
+  "bytes": 14448357
+ },
+ "removed_in_cleaning": {
+  "val": 203620,
+  "test": 629417,
+  "test_final": 549578
+ }
+}

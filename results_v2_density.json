@@ -1,0 +1,86 @@
+{
+ "music4all_onion": {
+  "trainval": {
+   "rows": 202427348,
+   "users": 116322,
+   "items": 56387,
+   "unique_pairs": 41706397,
+   "density_pct": 0.6358604647475784,
+   "sparsity_pct": 99.36413953525243
+  },
+  "test_final": {
+   "rows": 50537415,
+   "users": 116322,
+   "items": 56375,
+   "unique_pairs": 16954113,
+   "density_pct": 0.258539353124485,
+   "sparsity_pct": 99.74146064687551
+  },
+  "train_longtail": {
+   "items": 55870,
+   "rows": 182235112,
+   "min": 5,
+   "median": 1240.0,
+   "mean": 3261.770395561124,
+   "max": 169938,
+   "top1pct_items_share": 0.14098669415584414,
+   "top10pct_items_share": 0.5197644842449461
+  }
+ },
+ "lfm_beyms": {
+  "trainval": {
+   "rows": 12316779,
+   "users": 4148,
+   "items": 393374,
+   "unique_pairs": 3698454,
+   "density_pct": 0.22666048924935284,
+   "sparsity_pct": 99.77333951075065
+  },
+  "test_final": {
+   "rows": 2786237,
+   "users": 4147,
+   "items": 298004,
+   "unique_pairs": 1275423,
+   "density_pct": 0.10320437677580303,
+   "sparsity_pct": 99.8967956232242
+  },
+  "train_longtail": {
+   "items": 368576,
+   "rows": 11027732,
+   "min": 5,
+   "median": 13.0,
+   "mean": 29.919832002083695,
+   "max": 4786,
+   "top1pct_items_share": 0.1622586584440028,
+   "top10pct_items_share": 0.5118045124781777
+  }
+ },
+ "yambda": {
+  "trainval": {
+   "rows": 36385671,
+   "users": 9232,
+   "items": 311822,
+   "unique_pairs": 10510120,
+   "density_pct": 0.3650943617602039,
+   "sparsity_pct": 99.6349056382398
+  },
+  "test_final": {
+   "rows": 8847758,
+   "users": 9211,
+   "items": 252088,
+   "unique_pairs": 4138634,
+   "density_pct": 0.1782370831304191,
+   "sparsity_pct": 99.82176291686959
+  },
+  "train_longtail": {
+   "items": 294637,
+   "rows": 32707993,
+   "min": 5,
+   "median": 18.0,
+   "mean": 111.01115270655077,
+   "max": 32244,
+   "top1pct_items_share": 0.32518335808620236,
+   "top10pct_items_share": 0.7437895990744525
+  }
+ }
+}
